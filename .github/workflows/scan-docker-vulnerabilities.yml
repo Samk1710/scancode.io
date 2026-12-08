@@ -6,6 +6,8 @@ on:
     # Run weekly
     - cron: '0 0 * * 0'
   push:
+    branches: # temporary trigger for testing on fork
+      - docker-scan-workflow
     tags:
       - "v*.*.*"
   pull_request:
