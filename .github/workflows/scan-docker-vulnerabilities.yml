@@ -14,6 +14,7 @@ on:
       - 'pyproject.toml'
       - 'uv.lock'
       - 'pipeline-pyproject.toml'
+      - 'scancode-config.yml'
       - '.github/workflows/scan-docker-vulnerabilities.yml'
 
 jobs:
@@ -35,6 +36,7 @@ jobs:
         run: |
           mkdir -p scancode-inputs
           docker save scancodeio:scan -o scancode-inputs/scancodeio-image.tar
+          cp scancode-config.yml scancode-inputs/
 
       - name: Scan Docker image for vulnerabilities
         uses: aboutcode-org/scancode-action@e834673d293dfe30d5f1d37898d1ae4b9e52af1a  # v1.0.0
